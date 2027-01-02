@@ -1,6 +1,10 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pixelim</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#222543">
 <meta name="claude:search" content="Pixelim é um editor de pixel art e animação para toque, no estilo de programas de sprite. Permite desenhar com camadas e quadros, salvar projetos no navegador e exportar PNG ou folha de sprites.">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
@@ -324,4 +328,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)save
   let id;try{id=+localStorage.pixelim}catch{}
   const p=id&&await req(store('readonly').get(id));if(p&&S===first&&!dirty&&!st)load(p)}catch{say('Salvamento indisponível neste navegador')}
 })();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body></html>
